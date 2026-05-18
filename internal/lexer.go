@@ -30,11 +30,11 @@ type BasicGrammarLexer struct {
 	current int
 }
 
-func NewBasicLexer(pattern string) BasicGrammarLexer {
-	return BasicGrammarLexer{pattern, make([]Token, 0), 0}
+func NewBasicLexer(pattern string) *BasicGrammarLexer {
+	return &BasicGrammarLexer{pattern, make([]Token, 0), 0}
 }
 
-func (l BasicGrammarLexer) Scan() ([]Token, error) {
+func (l *BasicGrammarLexer) Scan() ([]Token, error) {
 	for !l.isAtEnd() {
 		c := string(l.pattern[l.current])
 		l.tokens = append(l.tokens, Character(c))
@@ -44,7 +44,7 @@ func (l BasicGrammarLexer) Scan() ([]Token, error) {
 	return l.tokens, nil
 }
 
-func (l BasicGrammarLexer) isAtEnd() bool {
+func (l *BasicGrammarLexer) isAtEnd() bool {
 	return l.current >= len(l.pattern)
 }
 
@@ -54,11 +54,11 @@ type ExtendedGrammarLexer struct {
 	current int
 }
 
-func NewExtendedLexer(pattern string) ExtendedGrammarLexer {
-	return ExtendedGrammarLexer{pattern, make([]Token, 0), 0}
+func NewExtendedLexer(pattern string) *ExtendedGrammarLexer {
+	return &ExtendedGrammarLexer{pattern, make([]Token, 0), 0}
 }
 
-func (l ExtendedGrammarLexer) Scan() ([]Token, error) {
+func (l *ExtendedGrammarLexer) Scan() ([]Token, error) {
 	for !l.isAtEnd() {
 		c := string(l.pattern[l.current])
 		l.tokens = append(l.tokens, Character(c))
@@ -68,6 +68,6 @@ func (l ExtendedGrammarLexer) Scan() ([]Token, error) {
 	return l.tokens, nil
 }
 
-func (l ExtendedGrammarLexer) isAtEnd() bool {
+func (l *ExtendedGrammarLexer) isAtEnd() bool {
 	return l.current >= len(l.pattern)
 }
